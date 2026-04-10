@@ -1,0 +1,43 @@
+# Netlify configuration for Mubeen Charoliya Portfolio
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[context.production]
+  command = "npm run build"
+  publish = "dist"
+
+[context.preview]
+  command = "npm run build"
+  publish = "dist"
+
+[context.deploy-preview]
+  command = "npm run build"
+  publish = "dist"
+
+[headers]
+  [[headers.values]]
+    key = "Cache-Control"
+    value = "max-age=3600"
+
+  [[headers.values]]
+    key = "X-Content-Type-Options"
+    value = "nosniff"
+
+  [[headers.values]]
+    key = "X-Frame-Options"
+    value = "DENY"
+
+  [[headers.values]]
+    key = "X-XSS-Protection"
+    value = "1; mode=block"
+
+  [[headers.values]]
+    key = "Referrer-Policy"
+    value = "strict-origin-when-cross-origin"
